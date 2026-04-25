@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>主譽大香腸</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="title">主譽大香腸</div>
+          <div class="subtitle">WASD 或滑鼠移動，香腸無限挑戰</div>
+        </div>
+
+        <div class="hud" aria-live="polite">
+          <div class="hudItem"><span class="k">分數</span><span id="score">0</span></div>
+          <div class="hudItem"><span class="k">香腸</span><span id="sausages">0</span></div>
+          <div class="hudItem"><span class="k">時間</span><span id="time">0.0</span></div>
+          <div class="hudItem"><span class="k">難度</span><span id="difficulty">1</span></div>
+        </div>
+      </header>
+
+      <main class="stage">
+        <canvas id="game" width="960" height="540" aria-label="遊戲畫布"></canvas>
+
+        <div id="overlay" class="overlay" role="dialog" aria-modal="true">
+          <div class="panel">
+            <h1 id="overlayTitle">主譽大香腸</h1>
+            <p id="overlayDesc" class="desc">
+              目標：香腸無限（每根 +10 分，分數無上限）。<br />
+              失敗：被「辣椒鬼」撞到。<br />
+              難度會隨時間上升：辣椒鬼更快、更多。
+            </p>
+
+            <div class="controls">
+              <button id="primaryBtn" class="btn primary" type="button">開始遊戲</button>
+              <button id="secondaryBtn" class="btn" type="button">教學/操作</button>
+            </div>
+
+            <div class="help" id="help" hidden>
+              <div class="helpGrid">
+                <div class="helpCard">
+                  <div class="helpTitle">移動</div>
+                  <div class="helpBody">WASD 或 滑鼠（按 O 切換）</div>
+                </div>
+                <div class="helpCard">
+                  <div class="helpTitle">重新開始</div>
+                  <div class="helpBody">R（或點按按鈕）</div>
+                </div>
+                <div class="helpCard">
+                  <div class="helpTitle">暫停</div>
+                  <div class="helpBody">P</div>
+                </div>
+              </div>
+              <p class="hint">小技巧：按住 Shift 可衝刺，但體力條會消耗，歸零後不能衝刺。</p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>
+          移動：<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或滑鼠（<kbd>O</kbd> 切換），<kbd>Shift</kbd> 衝刺，<kbd>P</kbd> 暫停，<kbd>R</kbd> 重新開始
+        </span>
+      </footer>
+    </div>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
